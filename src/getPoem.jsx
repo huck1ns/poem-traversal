@@ -17,6 +17,7 @@ async function fetchPoem(search) {
     if (data.status === 404) {
         return [];
     }
+    
     return data;
     
 }

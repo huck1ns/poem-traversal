@@ -1,0 +1,44 @@
+* {
+    box-sizing: border-box;
+}
+
+p {
+    margin: 0;
+}
+
+.word-button {
+    background: none;
+    border: none;
+    padding: 0;
+    size: 2rem;
+}
+
+.auth-title {
+    flex-direction: column;
+    display:flex;
+    align-items: flex-end;
+    gap: 0;
+    padding: 0;
+}
+
+.poem-line {
+    min-height: 1rem;
+}
+
+.poem {
+    justify-self: center;
+}
+
+.poem-and-info {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    gap: 2rem;
+}
+
+.poem-container {
+    display: flex;
+    justify-content: center;
+}
