@@ -1,36 +1,66 @@
 * {
     box-sizing: border-box;
+    font-family: "Libre Baskerville", serif;
+    margin: 0;
 }
 
 p {
     margin: 0;
 }
 
-.word-button {
+h2 {
+    font-weight: 800;
+    padding-bottom: 2rem;
+}
+
+input {
+    background: none;
+    border: none;
+    font-size: 2rem;
+}
+
+.search {
+    padding-bottom: 2rem;
+}
+
+input:focus {
+    outline: none;
+}
+
+button {
     background: none;
     border: none;
     padding: 0;
-    size: 2rem;
+    font-size: 1rem;
+    font-family: "Libre Baskerville", serif;
+}
+
+button:hover {
+    text-decoration: underline;
+    font-size: 1.2rem;
 }
 
 .auth-title {
     flex-direction: column;
     display:flex;
-    align-items: flex-end;
+    align-items:flex-end;
     gap: 0;
     padding: 0;
 }
 
 .poem-line {
     min-height: 1rem;
+    width: 100%;
+    align-self: center;
+    white-space: nowrap;
 }
 
 .poem {
     justify-self: center;
+    align-content: center;
 }
 
 .poem-and-info {
-    width: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -40,5 +70,14 @@ p {
 
 .poem-container {
     display: flex;
+    min-width: 100%;
     justify-content: center;
+}
+
+.all {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
 }

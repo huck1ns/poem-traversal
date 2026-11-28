@@ -4,7 +4,7 @@ import { usePoem } from './getPoem';
 
 function SearchBox({ search, setSearch, onSubmit, isPending}) {
   return (
-    <div>
+    <div className ="search">
       <form onSubmit={onSubmit}>
         <input
           value={search}
@@ -108,23 +108,25 @@ function App() {
   }
 
   return (
-    <div>
+    <div className ="all">
       {isSearchVisible ? (<SearchBox 
         search={search}
         setSearch={setSearch}
         onSubmit={handleSubmit}
         isPending={isPending}
       />
-      ) : (<h3>Choose a word to see a new poem.</h3>)}
-      <Poem 
+      ) : (<h2>Choose a word to see a new poem.</h2>)}
+      {isPending ? <p>Locating...</p> : (<Poem 
         poemResult={poemResult} 
         isError={isError} 
         error={error}
         onWordClick={runSearch}
         wordUsed={search}Fate
-        isPending={isPending}
-      />
+        isPending={isPending} 
+      />)} 
+      <div className ="paperOverlay"></div>
     </div>
+    
   );
 }
 
