@@ -32,9 +32,11 @@ function App() {
 
       {poem && (
         <article>
-          <h2>{poem.title}</h2>
-          <h3>{poem.author}</h3>
           <pre>{poem.lines.join('\n')}</pre>
+          <div>
+            <p>{poem.author}</p>
+            <p>{poem.title}</p>
+          </div>
         </article>
       )}
     </div>
