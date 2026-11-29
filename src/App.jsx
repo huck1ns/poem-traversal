@@ -102,6 +102,10 @@ function App() {
   const runSearch = (term) => {
     setSearch(term);
     mutate(term);
+    window.scrollTo({
+      top: 0,
+      behavior: 'auto',
+    });
   }
 
   const handleSubmit = (e) => {

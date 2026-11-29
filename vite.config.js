@@ -6,5 +6,5 @@ export default defineConfig({
   plugins: [
     react(),
   ],
-  base: 'poem-traversal'
+  base: '/poem-traversal'
 })
