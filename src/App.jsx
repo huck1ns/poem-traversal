@@ -6,7 +6,7 @@ function SearchBox({ search, setSearch, onSubmit, isPending, isVisible}) {
   return (
     <div className="search">
       {isPending ? (
-        <h2>Locating...</h2>
+        <h1>Locating...</h1>
       ) : isVisible ? (
         <form onSubmit={onSubmit}>
           <input
@@ -48,7 +48,7 @@ function PoemLine({ line, onWordClick, disabled, wordUsed }) {
                 className="word-button" 
                 disabled={disabled} 
                 onClick = {() => onWordClick(core)}
-                style={{ fontWeight: isWordUsed ? "bold" : "normal" }}
+                style={{ fontWeight: isWordUsed ? "900" : "normal" }}
               >{core}</button>
             ) : null}
             {after}{' '}
