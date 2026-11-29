@@ -43,6 +43,7 @@ button {
     padding: 0;
     font-size: 1rem;
     font-family: "Libre Baskerville", serif;
+    color: black;
 }
 
 button:hover {
