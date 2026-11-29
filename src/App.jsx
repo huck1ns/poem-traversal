@@ -2,19 +2,23 @@ import { useState } from 'react'
 import './App.css'
 import { usePoem } from './getPoem';
 
-function SearchBox({ search, setSearch, onSubmit, isPending}) {
+function SearchBox({ search, setSearch, onSubmit, isPending, isVisible}) {
   return (
-    <div className ="search">
-      <form onSubmit={onSubmit}>
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search for a word..."
-        />
-        <button type="submit" disabled={isPending}>
-          {isPending ? 'Searching...' : 'Find poem'}
-        </button>
-      </form>
+    <div className="search">
+      {isPending ? (
+        <h2>Locating...</h2>
+      ) : isVisible ? (
+        <form onSubmit={onSubmit}>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search for a word..."
+          />
+          <button type="submit" disabled={isPending}>
+            {isPending ? "Searching..." : "Find poem"}
+          </button>
+        </form>
+      ) : <h1>Choose a word.</h1>}
     </div>
   );
 }
@@ -94,7 +98,6 @@ function App() {
   const [search, setSearch] = useState('');
   const { mutate, data: poemResult, isPending, isError, error } = usePoem();
   const [isSearchVisible, setIsSearchVisible] = useState(true);
-  let searchTerm = "";
 
   const runSearch = (term) => {
     setSearch(term);
@@ -109,22 +112,21 @@ function App() {
 
   return (
     <div className ="all">
-      {isSearchVisible ? (<SearchBox 
+      <SearchBox 
         search={search}
         setSearch={setSearch}
         onSubmit={handleSubmit}
         isPending={isPending}
+        isVisible={isSearchVisible}
       />
-      ) : (<h2>Choose a word to see a new poem.</h2>)}
-      {isPending ? <p>Locating...</p> : (<Poem 
+      <Poem 
         poemResult={poemResult} 
         isError={isError} 
         error={error}
         onWordClick={runSearch}
-        wordUsed={search}Fate
+        wordUsed={search}
         isPending={isPending} 
-      />)} 
-      <div className ="paperOverlay"></div>
+      />
     </div>
     
   );
