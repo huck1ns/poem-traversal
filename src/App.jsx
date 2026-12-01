@@ -133,7 +133,6 @@ function App() {
   const reset = () => {
     setIsSearchVisible(true);
     setSearch()
-    poemResult = "";
   }
 
   return (
