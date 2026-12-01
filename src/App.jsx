@@ -118,6 +118,7 @@ function App() {
   const runSearch = (term) => {
     setSearch(term);
     mutate(term);
+    setIsSearchVisible(false);
     window.scrollTo({
       top: 0,
       behavior: 'auto',
@@ -127,12 +128,11 @@ function App() {
   const handleSubmit = (e) => {
     e.preventDefault();
     runSearch(search); 
-    setIsSearchVisible(false);
   }
 
   const reset = () => {
     setIsSearchVisible(true);
-    setSearch()
+    setSearch("")
   }
 
   return (
