@@ -94,6 +94,22 @@ function Poem({ poemResult, isError, error, onWordClick, isPending, wordUsed}) {
   );
 }
 
+function ResetButton ({ onButtonClick, pending, visible }) {
+  if (pending || !visible) {
+    return '';
+  }
+  return (
+    <div>
+      <button 
+        type="button" 
+        className="reset-button" 
+        onClick = {() => onButtonClick()}
+      >New Search</button>
+    </div>
+
+  )
+}
+
 function App() {
   const [search, setSearch] = useState('');
   const { mutate, data: poemResult, isPending, isError, error } = usePoem();
@@ -114,6 +130,12 @@ function App() {
     setIsSearchVisible(false);
   }
 
+  const reset = () => {
+    setIsSearchVisible(true);
+    setSearch()
+    poemResult = "";
+  }
+
   return (
     <div className ="all">
       <SearchBox 
@@ -130,6 +152,11 @@ function App() {
         onWordClick={runSearch}
         wordUsed={search}
         isPending={isPending} 
+      />
+      <ResetButton 
+        onButtonClick={reset}
+        pending={isPending}
+        visible={!isSearchVisible}
       />
     </div>
     

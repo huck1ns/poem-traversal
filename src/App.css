@@ -8,6 +8,7 @@ p {
     margin: 0;
 }
 
+
 h1 {
     font-weight: 800;
     padding-bottom: 2rem;
@@ -97,6 +98,11 @@ button:hover {
     display: flex;
     width: 100%;
     justify-content: center;
+}
+
+.reset-button {
+    margin-top: 2rem;
+    font-weight: bold;
 }
 
 .all {
